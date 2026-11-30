@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Java – Học lập trình Java</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f8f8;--card:#fff;--ink:#11303a;--mut:#5b7480;--pri:#0e6e7e;--pri2:#0a4c59;--acc:#f2a33a;--line:#d6e4e7;--code:#0d2530;--ok:#1b8a5a;--bad:#c4413a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1a20;--card:#13262e;--ink:#e4f0f2;--mut:#93aeb7;--pri:#3cb7c9;--pri2:#0e6e7e;--line:#244049;--code:#07131a}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--pri2);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 20px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pri2);z-index:10}
+header b{font-size:20px;font-weight:800;margin-right:auto;cursor:pointer}header b span{color:var(--acc)}
+nav a{color:#cfe9ee;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;display:inline-block}
+nav a:hover,nav a.on{background:rgba(255,255,255,.16);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:24px 18px 60px}
+.hero{background:linear-gradient(120deg,var(--pri2),var(--pri));color:#fff;border-radius:18px;padding:40px 30px;margin-bottom:24px}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,5vw,40px);line-height:1.2}.hero p{max-width:60ch;margin:0 0 18px;color:#d8eef2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+a.card{color:inherit;text-decoration:none;border-left:6px solid var(--acc)}a.card:hover{border-color:var(--pri)}
+h2{margin:26px 0 10px}h3{margin:18px 0 6px}.mut{color:var(--mut);font-size:14px}
+pre{background:var(--code);color:#d6f1f5;padding:14px;border-radius:10px;overflow-x:auto;font:13.5px/1.5 ui-monospace,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,Consolas,monospace}
+button,.btn{background:var(--acc);color:#2b1a00;border:0;border-radius:10px;padding:9px 16px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+button.s{background:transparent;color:var(--pri);border:1px solid var(--pri)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;margin:4px 0 10px}
+textarea{min-height:120px;font:13.5px/1.5 ui-monospace,Consolas,monospace}
+.tag{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12.5px;font-weight:600;color:#fff}
+.Dễ{background:#2f9e6b}.TB{background:#2f7fc4}.Khá{background:#d98a1f}.Khó{background:#c4413a}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--card)}summary{cursor:pointer;font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 200px}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;white-space:nowrap}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.score{font-size:40px;font-weight:800;color:var(--pri)}
+</style></head><body>
+<header><b onclick="location.hash='home'">Java<span>Lab</span></b>
+<nav id="nav"></nav></header>
+<main id="app"></main>
+<script>
+const $=id=>document.getElementById(id);
+const ex=(l,t,s)=>({l,t,s});
+const T=(t,s)=>`<h3>${t}</h3>${s}`;
+const CH=[
+{n:"Nhập môn và kiểu dữ liệu",th:T('1.1 Tổng quan','<p>Java do Sun Microsystems (nay thuộc Oracle) phát hành năm 1995. Mã nguồn <code>.java</code> được <b>javac</b> biên dịch thành bytecode <code>.class</code>, sau đó <b>JVM</b> thực thi nên chạy được trên nhiều hệ điều hành. <b>JDK</b> gồm công cụ phát triển và JRE; <b>JRE</b> gồm JVM và thư viện chạy chương trình. Nên dùng bản LTS (17 hoặc 21) cùng IDE như IntelliJ IDEA, Eclipse, VS Code.</p><pre>javac Main.java   // biên dịch\njava Main         // chạy</pre>')+T('1.2 Cấu trúc chương trình','<p>Tên lớp public phải trùng tên file. Điểm vào là <code>public static void main(String[] args)</code>. Câu lệnh kết thúc bằng <code>;</code>, Java phân biệt hoa thường. Chú thích: <code>//</code> một dòng, <code>/* */</code> nhiều dòng.</p>')+T('1.3 Biến và kiểu dữ liệu','<p>8 kiểu nguyên thủy: <code>byte(8 bit), short(16), int(32), long(64), float(32), double(64), char(16, Unicode), boolean</code>. Số long có hậu tố <code>L</code>, float có hậu tố <code>f</code>. Tên biến theo quy ước camelCase. Từ Java 10 có thể dùng <code>var x = 5;</code>. Hằng số khai báo bằng <code>final</code>.</p><pre>int tuoi = 20;\ndouble diem = 8.5;\nfinal double PI = 3.14159;\nString ten = "An";</pre>')+T('1.4 Toán tử và ép kiểu','<p>Số học <code>+ - * / %</code>; so sánh <code>== != &lt; &gt; &lt;= &gt;=</code>; logic <code>&amp;&amp; || !</code>; gán rút gọn <code>+= -= ++ --</code>; điều kiện <code>a ? b : c</code>. Chia hai số nguyên cho kết quả nguyên. Ép kiểu rộng sang hẹp phải tường minh và có thể mất dữ liệu.</p><pre>int x = 7 / 2;            // 3\ndouble y = (double) 7 / 2; // 3.5\nint z = (int) 3.99;       // 3</pre>')+T('1.5 Nhập xuất dữ liệu','<pre>Scanner sc = new Scanner(System.in);\nint a = sc.nextInt();\nString s = sc.next();      // một từ\nString d = sc.nextLine();  // cả dòng\nSystem.out.printf("%d %.2f %s%n", a, 3.14159, s);</pre><p>Lỗi hay gặp: gọi <code>nextLine()</code> ngay sau <code>nextInt()</code> sẽ đọc phải ký tự xuống dòng còn sót lại; cần gọi thêm một <code>nextLine()</code> để bỏ qua.</p>'),
+old:{n:"Nhập môn và kiểu dữ liệu",th:`<p>Java là ngôn ngữ hướng đối tượng, biên dịch ra bytecode chạy trên JVM ("viết một lần, chạy mọi nơi"). Chương trình bắt đầu từ phương thức <code>main</code>.</p>
+<pre>public class Main {
+    public static void main(String[] args) {
+        System.out.println("Xin chao");
+    }
+}</pre><h3>Kiểu dữ liệu cơ bản</h3><p><code>int, long</code> (số nguyên), <code>double, float</code> (số thực), <code>boolean</code>, <code>char</code>, và <code>String</code> (chuỗi, kiểu tham chiếu).</p>
+<h3>Nhập, xuất</h3><pre>Scanner sc = new Scanner(System.in);
+int a = sc.nextInt();
+System.out.printf("%.2f%n", 3.14159);</pre><p>Lưu ý: phép chia hai số nguyên cho kết quả nguyên (<code>7/2 = 3</code>); ép kiểu bằng <code>(double) a / b</code>.</p>`,
+ex:[ex("Dễ","In ra dòng chữ <i>Xin chao Java</i>.",`public class Main {
+  public static void main(String[] args) {
+    System.out.println("Xin chao Java");
+  }
+}`),ex("TB","Nhập bán kính r, tính chu vi và diện tích hình tròn (2 chữ số thập phân).",`Scanner sc = new Scanner(System.in);
+double r = sc.nextDouble();
+System.out.printf("%.2f %.2f%n", 2*Math.PI*r, Math.PI*r*r);`),ex("Khá","Nhập số giây, đổi ra dạng giờ phút giây.",`int t = sc.nextInt();
+System.out.println(t/3600 + " " + (t%3600)/60 + " " + t%60);`),ex("Khó","Hoán đổi giá trị hai số nguyên a, b mà không dùng biến phụ.",`a = a + b;
+b = a - b;
+a = a - b;   // hoặc dùng XOR: a ^= b; b ^= a; a ^= b;`)]}},
+{n:"Cấu trúc điều khiển",th:`<p>Rẽ nhánh: <code>if / else if / else</code>, <code>switch</code>. Lặp: <code>for</code>, <code>while</code>, <code>do..while</code>; điều khiển bằng <code>break</code>, <code>continue</code>.</p>
+<pre>for (int i = 1; i &lt;= 5; i++) {
+    if (i % 2 == 0) continue;
+    System.out.println(i);
+}</pre><p>Chọn <code>for</code> khi biết trước số lần lặp, <code>while</code> khi lặp theo điều kiện. Cẩn thận vòng lặp vô hạn do quên cập nhật biến điều khiển.</p><h3>Phương thức</h3><pre>static int binh(int x) { return x * x; }</pre>`,
+ex:[ex("Dễ","Nhập n, kiểm tra n chẵn hay lẻ.",`int n = sc.nextInt();
+System.out.println(n % 2 == 0 ? "Chan" : "Le");`),ex("TB","Tính tổng 1 + 2 + ... + n.",`int s = 0;
+for (int i = 1; i <= n; i++) s += i;
+System.out.println(s);`),ex("Khá","Kiểm tra n có phải số nguyên tố không.",`static boolean nt(int n) {
+  if (n < 2) return false;
+  for (int i = 2; i * i <= n; i++) if (n % i == 0) return false;
+  return true;
+}`),ex("Khó","Giải phương trình bậc hai ax² + bx + c = 0 (xét mọi trường hợp).",`double d = b*b - 4*a*c;
+if (a == 0) { /* bậc nhất: x = -c/b */ }
+else if (d < 0) System.out.println("Vo nghiem");
+else if (d == 0) System.out.println(-b/(2*a));
+else System.out.println((-b+Math.sqrt(d))/(2*a) + " " + (-b-Math.sqrt(d))/(2*a));`)]},
+{n:"Mảng và chuỗi",th:`<p>Mảng có kích thước cố định: <code>int[] a = new int[n];</code>, chỉ số từ 0 tới <code>a.length-1</code>. Duyệt bằng <code>for</code> hoặc for-each.</p>
+<pre>int[] a = {5, 2, 9};
+for (int x : a) System.out.println(x);
+Arrays.sort(a);</pre><h3>Chuỗi</h3><p><code>String</code> bất biến. Các phương thức: <code>length(), charAt(i), substring(i,j), equals(s), indexOf(s), toUpperCase()</code>. Dùng <code>equals</code> (không dùng <code>==</code>) để so sánh nội dung; dùng <code>StringBuilder</code> khi nối nhiều lần.</p>`,
+ex:[ex("Dễ","Nhập n và n số nguyên, tính tổng.",`int s = 0;
+for (int i = 0; i < n; i++) s += sc.nextInt();`),ex("TB","Tìm giá trị lớn nhất và nhỏ nhất của mảng.",`int mx = a[0], mn = a[0];
+for (int x : a) { mx = Math.max(mx, x); mn = Math.min(mn, x); }`),ex("Khá","Đảo ngược một chuỗi.",`String r = "";
+for (int i = s.length() - 1; i >= 0; i--) r += s.charAt(i);`),ex("Khó","Sắp xếp mảng bằng nổi bọt rồi tìm kiếm nhị phân một giá trị.",`for (int i = 0; i < n - 1; i++)
+  for (int j = 0; j < n - 1 - i; j++)
+    if (a[j] > a[j+1]) { int t = a[j]; a[j] = a[j+1]; a[j+1] = t; }
+int l = 0, r = n - 1;
+while (l <= r) { int m = (l + r) / 2;
+  if (a[m] == k) return m; else if (a[m] < k) l = m + 1; else r = m - 1; }`)]},
+{n:"Lập trình hướng đối tượng",th:`<p>Lớp (class) là khuôn mẫu, đối tượng (object) là thể hiện. Bốn tính chất: <b>đóng gói, kế thừa, đa hình, trừu tượng</b>.</p>
+<pre>class SinhVien {
+    private String ten;
+    public SinhVien(String ten) { this.ten = ten; }
+    public String getTen() { return ten; }
+}
+class SVGioi extends SinhVien { ... }</pre><p>Đóng gói: thuộc tính <code>private</code>, truy cập qua getter/setter. Kế thừa dùng <code>extends</code>; ghi đè phương thức bằng <code>@Override</code>; <code>interface</code> định nghĩa hợp đồng cho nhiều lớp cùng thực hiện.</p>`,
+ex:[ex("Dễ","Tạo lớp SinhVien có tên và tuổi, in thông tin.",`class SinhVien { String ten; int tuoi;
+  void in() { System.out.println(ten + " - " + tuoi); } }`),ex("TB","Thêm constructor, getter/setter; kiểm tra tuổi hợp lệ trong setter.",`public void setTuoi(int t) { if (t > 0) this.tuoi = t; }`),ex("Khá","Lớp cha Shape có area(); Circle và Rect kế thừa và ghi đè.",`abstract class Shape { abstract double area(); }
+class Circle extends Shape { double r; double area() { return Math.PI*r*r; } }`),ex("Khó","Dùng interface và đa hình: mảng Shape[] chứa nhiều hình, tính tổng diện tích.",`double tong = 0;
+for (Shape s : ds) tong += s.area();   // gọi đúng phiên bản theo kiểu thực`)]}
+];
+const CH6=[
+{n:"Cấu trúc điều khiển và phương thức",th:T('2.1 Rẽ nhánh','<pre>if (d >= 8) xl = "Gioi";\nelse if (d >= 5) xl = "TB";\nelse xl = "Yeu";\nswitch (thu) {\n  case 2: case 3: System.out.println("Hoc"); break;\n  default: System.out.println("Nghi");\n}</pre><p><code>switch</code> hỗ trợ int, char, String, enum; thiếu <code>break</code> sẽ chạy tiếp xuống case sau (fall-through). Từ Java 14 có dạng <code>case 1 -&gt; ...</code>.</p>')+T('2.2 Vòng lặp','<p><code>for</code> khi biết số lần lặp; <code>while</code> kiểm tra điều kiện trước; <code>do..while</code> chạy ít nhất một lần. <code>break</code> thoát vòng, <code>continue</code> bỏ qua lần lặp hiện tại. Vòng lặp lồng nhau dùng để in hình, duyệt ma trận.</p><pre>for (int i = 1; i &lt;= n; i++) {\n  for (int j = 1; j &lt;= i; j++) System.out.print("*");\n  System.out.println();\n}</pre>')+T('2.3 Phương thức','<p>Gồm kiểu trả về, tên, tham số. Java <b>truyền tham trị</b>: với kiểu nguyên thủy, thay đổi trong hàm không ảnh hưởng biến gốc; với mảng và đối tượng, hàm nhận bản sao tham chiếu nên sửa nội dung sẽ thấy ở ngoài. Nạp chồng (overloading): cùng tên, khác danh sách tham số.</p><pre>static int tong(int a, int b) { return a + b; }\nstatic double tong(double a, double b) { return a + b; }</pre>')+T('2.4 Đệ quy','<p>Hàm tự gọi chính nó, cần <b>điều kiện dừng</b> và bước thu nhỏ bài toán. Ví dụ giai thừa, Fibonacci, tính UCLN. Đệ quy sâu có thể gây <code>StackOverflowError</code>.</p><pre>static long gt(int n) { return n &lt;= 1 ? 1 : n * gt(n - 1); }\nstatic int ucln(int a, int b) { return b == 0 ? a : ucln(b, a % b); }</pre>'),
+ex:[ex("Dễ","Nhập n, kiểm tra n chẵn hay lẻ.",`int n = sc.nextInt();
+System.out.println(n % 2 == 0 ? "Chan" : "Le");`),ex("TB","Tính tổng 1 + 2 + ... + n bằng vòng lặp.",`int s = 0;
+for (int i = 1; i <= n; i++) s += i;`),ex("Khá","Viết hàm kiểm tra số nguyên tố, in các số nguyên tố nhỏ hơn n.",`static boolean nt(int n) {
+  if (n < 2) return false;
+  for (int i = 2; i * i <= n; i++) if (n % i == 0) return false;
+  return true;
+}`),ex("Khó","Tính UCLN và BCNN của hai số bằng đệ quy; in n số Fibonacci đầu tiên.",`static int ucln(int a, int b) { return b == 0 ? a : ucln(b, a % b); }
+int bcnn = a / ucln(a, b) * b;`)]},
+{n:"Mảng và chuỗi",th:T('3.1 Mảng một chiều','<pre>int[] a = new int[5];\nint[] b = {3, 1, 2};\nfor (int x : b) System.out.println(x);\nArrays.sort(b);  // import java.util.Arrays</pre><p>Chỉ số từ 0 đến <code>length-1</code>, truy cập ngoài phạm vi ném <code>ArrayIndexOutOfBoundsException</code>. Sao chép bằng <code>Arrays.copyOf</code>; gán <code>b = a</code> chỉ sao chép tham chiếu.</p>')+T('3.2 Mảng hai chiều','<pre>int[][] m = new int[3][4];\nfor (int i = 0; i &lt; m.length; i++)\n  for (int j = 0; j &lt; m[i].length; j++) m[i][j] = i * j;</pre><p>Ứng dụng: ma trận, bảng điểm. Các thao tác thường gặp: tổng đường chéo chính, chuyển vị, nhân ma trận.</p>')+T('3.3 Chuỗi String','<p>String bất biến. Các phương thức hay dùng: <code>length(), charAt(i), substring(a,b), indexOf(s), equals(s), equalsIgnoreCase(s), compareTo(s), toUpperCase(), trim(), split(" "), replace(a,b), contains(s)</code>. Không dùng <code>==</code> để so sánh nội dung.</p>')+T('3.4 StringBuilder','<p>Dùng khi nối chuỗi nhiều lần để tránh tạo nhiều đối tượng: <code>append, insert, reverse, deleteCharAt, toString</code>.</p><pre>String r = new StringBuilder(s).reverse().toString();</pre>'),
+ex:[ex("Dễ","Nhập n và n số nguyên, tính tổng.",`int s = 0;
+for (int i = 0; i < n; i++) s += sc.nextInt();`),ex("TB","Tìm giá trị lớn nhất, nhỏ nhất và vị trí của chúng trong mảng.",`int mx = a[0], mn = a[0];
+for (int x : a) { mx = Math.max(mx, x); mn = Math.min(mn, x); }`),ex("Khá","Kiểm tra chuỗi đối xứng (palindrome) và đếm số nguyên âm.",`boolean ok = true;
+for (int i = 0; i < s.length() / 2; i++)
+  if (s.charAt(i) != s.charAt(s.length() - 1 - i)) ok = false;`),ex("Khó","Sắp xếp nổi bọt rồi tìm kiếm nhị phân; tính tổng hai ma trận.",`for (int i = 0; i < n - 1; i++)
+  for (int j = 0; j < n - 1 - i; j++)
+    if (a[j] > a[j+1]) { int t = a[j]; a[j] = a[j+1]; a[j+1] = t; }
+int l = 0, r = n - 1;
+while (l <= r) { int m = (l + r) / 2;
+  if (a[m] == k) return m; else if (a[m] < k) l = m + 1; else r = m - 1; }`)]},
+{n:"Lớp và đối tượng",th:T('4.1 Lớp và đối tượng','<p>Lớp gồm <b>thuộc tính</b> (trạng thái) và <b>phương thức</b> (hành vi). Đối tượng tạo bằng <code>new</code>; biến đối tượng lưu tham chiếu tới vùng nhớ heap.</p><pre>class SinhVien {\n  private String ten;\n  private double diem;\n  public SinhVien(String ten, double diem) {\n    this.ten = ten; this.diem = diem;\n  }\n  public String getTen() { return ten; }\n  public void setDiem(double d) { if (d &gt;= 0 &amp;&amp; d &lt;= 10) diem = d; }\n  @Override public String toString() { return ten + ": " + diem; }\n}</pre>')+T('4.2 Đóng gói và từ khóa this','<p>Khai báo thuộc tính <code>private</code>, cung cấp getter/setter để kiểm soát dữ liệu hợp lệ. Phạm vi truy cập: <code>private</code> (trong lớp), mặc định (cùng package), <code>protected</code> (package và lớp con), <code>public</code>. <code>this</code> trỏ tới đối tượng hiện tại; <code>this(...)</code> gọi constructor khác.</p>')+T('4.3 Thành viên static','<p>Thuộc về lớp, dùng chung cho mọi đối tượng, gọi qua tên lớp (ví dụ <code>Math.sqrt</code>). Hay dùng để đếm số đối tượng hoặc làm hàm tiện ích.</p><pre>static int dem = 0;\nSinhVien() { dem++; }</pre>')+T('4.4 So sánh đối tượng','<p><code>==</code> so sánh tham chiếu; <code>equals()</code> so sánh nội dung và cần ghi đè (cùng <code>hashCode()</code>) cho lớp của bạn. Package và <code>import</code> giúp tổ chức mã nguồn.</p>'),
+ex:[ex("Dễ","Tạo lớp HinhChuNhat có dài, rộng; tính chu vi và diện tích.",`class HCN { double d, r;
+  double dienTich() { return d * r; }
+  double chuVi() { return 2 * (d + r); } }`),ex("TB","Lớp SinhVien có constructor, getter/setter, toString; setter kiểm tra điểm từ 0 đến 10.",`public void setDiem(double d) { if (d >= 0 && d <= 10) diem = d; }`),ex("Khá","Đếm số đối tượng SinhVien đã tạo bằng biến static.",`private static int dem = 0;
+public SinhVien() { dem++; }
+public static int getDem() { return dem; }`),ex("Khó","Lớp PhanSo: cộng, trừ, nhân, chia và rút gọn; ghi đè toString và equals.",`PhanSo cong(PhanSo p) {
+  return new PhanSo(tu * p.mau + p.tu * mau, mau * p.mau).rutGon();
+}`)]},
+{n:"Kế thừa, đa hình, interface",th:T('5.1 Kế thừa','<p>Lớp con dùng <code>extends</code> để thừa hưởng thuộc tính và phương thức của lớp cha (Java chỉ đơn kế thừa). Constructor lớp con gọi <code>super(...)</code> ở dòng đầu. Ghi đè phương thức bằng <code>@Override</code>.</p><pre>class NhanVien { protected String ten; NhanVien(String t) { ten = t; } double luong() { return 0; } }\nclass QuanLy extends NhanVien {\n  QuanLy(String t) { super(t); }\n  @Override double luong() { return 20000000; }\n}</pre>')+T('5.2 Đa hình','<p>Biến kiểu lớp cha có thể tham chiếu đối tượng lớp con; phương thức nào được gọi do kiểu thực khi chạy quyết định. Toán tử <code>instanceof</code> kiểm tra kiểu.</p><pre>NhanVien[] ds = { new QuanLy("An"), new NhanVien("Binh") };\nfor (NhanVien n : ds) System.out.println(n.luong());</pre>')+T('5.3 Lớp trừu tượng và interface','<p><code>abstract class</code> có thể chứa phương thức chưa cài đặt, không tạo đối tượng trực tiếp. <code>interface</code> là hợp đồng gồm các phương thức; một lớp cài đặt được nhiều interface bằng <code>implements</code>. Từ Java 8, interface có phương thức <code>default</code> và <code>static</code>.</p><pre>interface Bay { void bay(); }\nabstract class Shape { abstract double area(); }</pre>')+T('5.4 Enum và final','<p><code>final class</code> không cho kế thừa, <code>final</code> method không cho ghi đè. <code>enum</code> định nghĩa tập hằng có tên, ví dụ <code>enum Loai { GIOI, KHA, TB }</code>. Nguyên tắc: ưu tiên <i>composition</i> khi quan hệ là "có" thay vì "là".</p>'),
+ex:[ex("Dễ","Lớp Animal có phương thức keu(); Dog và Cat kế thừa và ghi đè.",`class Dog extends Animal { @Override void keu() { System.out.println("Gau"); } }`),ex("TB","Lớp NhanVien và QuanLy; QuanLy tính lương thêm phụ cấp.",`double luong() { return super.luong() + phuCap; }`),ex("Khá","Shape trừu tượng với Circle, Rect; tính tổng diện tích mảng Shape[].",`double tong = 0;
+for (Shape s : ds) tong += s.area();`),ex("Khó","Interface Sortable và hai cài đặt khác nhau; dùng instanceof và ép kiểu an toàn.",`if (o instanceof Circle c) System.out.println(c.getR());`)]},
+{n:"Ngoại lệ và Collections",th:T('6.1 Xử lý ngoại lệ','<p>Ngoại lệ là sự kiện bất thường khi chạy. <i>Checked</i> (như IOException) bắt buộc xử lý; <i>unchecked</i> (RuntimeException: NullPointerException, ArithmeticException...) thì không. Cấu trúc <code>try / catch / finally</code>, ném lỗi bằng <code>throw</code>, khai báo bằng <code>throws</code>.</p><pre>try {\n  int x = Integer.parseInt(s);\n  System.out.println(10 / x);\n} catch (NumberFormatException e) {\n  System.out.println("Khong phai so");\n} catch (ArithmeticException e) {\n  System.out.println("Chia cho 0");\n} finally { System.out.println("Xong"); }</pre><p>Có thể tự định nghĩa ngoại lệ: <code>class DiemSaiException extends Exception { ... }</code>.</p>')+T('6.2 Collections Framework','<p><b>ArrayList</b>: mảng động, truy cập nhanh theo chỉ số. <b>LinkedList</b>: chèn, xóa đầu nhanh. <b>HashSet</b>: tập không trùng. <b>HashMap</b>: cặp khóa-giá trị. Dùng generics để chỉ rõ kiểu phần tử.</p><pre>List&lt;String&gt; ds = new ArrayList&lt;&gt;();\nds.add("An"); ds.add("Binh");\nMap&lt;String, Integer&gt; diem = new HashMap&lt;&gt;();\ndiem.put("An", 9);\nfor (var e : diem.entrySet()) System.out.println(e.getKey() + "=" + e.getValue());\nCollections.sort(ds);</pre>')+T('6.3 Đọc ghi tệp và Stream','<p>Ghi tệp bằng <code>try-with-resources</code> để tự đóng tài nguyên: <code>try (BufferedReader br = new BufferedReader(new FileReader("in.txt"))) { ... }</code>. Lambda và Stream (Java 8) giúp xử lý danh sách gọn hơn: <code>ds.stream().filter(x -&gt; x &gt; 5).map(x -&gt; x * 2).toList()</code>.</p>'),
+ex:[ex("Dễ","Nhập một chuỗi, chuyển sang số nguyên, bắt NumberFormatException.",`try { int x = Integer.parseInt(s); } catch (NumberFormatException e) { System.out.println("Loi"); }`),ex("TB","Dùng ArrayList lưu n số, in ra tổng và số lớn nhất.",`ArrayList<Integer> a = new ArrayList<>();
+int s = 0; for (int x : a) s += x;`),ex("Khá","Đếm số lần xuất hiện của mỗi từ trong câu bằng HashMap.",`for (String w : s.split(" ")) m.put(w, m.getOrDefault(w, 0) + 1);`),ex("Khó","Quản lý sinh viên: thêm, xóa, tìm, sắp xếp theo điểm, ghi/đọc tệp; tự định nghĩa ngoại lệ DiemSaiException.",`ds.sort((x, y) -> Double.compare(y.getDiem(), x.getDiem()));`)]}
+];
+const SEED=[
+{id:1,l:"Dễ",t:"Tổng hai số",d:"Nhập hai số nguyên a, b. In ra a + b.",tests:[["1 2","3"],["0 0","0"],["-5 3","-2"],["100 200","300"],["7 8","15"]]},
+{id:2,l:"Dễ",t:"Chẵn hay lẻ",d:"Nhập n. In Chan nếu n chẵn, ngược lại in Le.",tests:[["4","Chan"],["7","Le"],["0","Chan"],["13","Le"],["100","Chan"]]},
+{id:3,l:"TB",t:"Giai thừa",d:"Nhập n (0 ≤ n ≤ 10). In n!.",tests:[["0","1"],["1","1"],["5","120"],["7","5040"],["10","3628800"]]},
+{id:4,l:"Khó",t:"Số nguyên tố",d:"Nhập n. In Yes nếu n là số nguyên tố, ngược lại in No.",tests:[["1","No"],["2","Yes"],["15","No"],["17","Yes"],["97","Yes"]]}];
+const LS={g:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+CH[0].ex=CH[0].old.ex;CH.length=1;CH.push(...CH6);
+let EX=LS.g('jv_ex',SEED),DE=LS.g('jv_de',{k:[1,2],t:[1,3,4]}),RS=LS.g('jv_rs',[]);
+let U=null,tab='tao',st={step:0};
+const sv=()=>{LS.s('jv_ex',EX);LS.s('jv_de',DE);LS.s('jv_rs',RS)};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+/* ---------- Bộ chấm: chuyển tập con Java đơn giản sang JS ---------- */
+class Scanner{constructor(i){this.s=i;this.p=0}
+ ws(){while(this.p<this.s.length&&/\s/.test(this.s[this.p]))this.p++}
+ next(){this.ws();let a=this.p;while(this.p<this.s.length&&!/\s/.test(this.s[this.p]))this.p++;return this.s.slice(a,this.p)}
+ nextInt(){return parseInt(this.next())}nextLong(){return parseInt(this.next())}nextDouble(){return parseFloat(this.next())}
+ nextLine(){let a=this.p;while(this.p<this.s.length&&this.s[this.p]!='\n')this.p++;let r=this.s.slice(a,this.p);this.p++;return r}
+ hasNext(){this.ws();return this.p<this.s.length}hasNextInt(){this.ws();return this.hasNext()}}
+const fmt=(f,a)=>{let i=0;return f.replace(/%(-?\d*)(?:\.(\d+))?([dsfn%])/g,(m,w,p,c)=>c=='n'?'\n':c=='%'?'%':c=='d'?String(Math.trunc(a[i++])):c=='f'?Number(a[i++]).toFixed(p==null?6:p):String(a[i++]))};
+String.prototype.equals=function(o){return this==o};String.format=(f,...a)=>fmt(f,a);String.valueOf=x=>''+x;
+function j2js(c){
+ c=c.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm,'').replace(/^\s*(import|package)\s.*$/gm,'');
+ c=c.replace(/(?:public\s+)?class\s+\w+\s*\{/,'');c=c.slice(0,c.lastIndexOf('}'));
+ c=c.replace(/(?:public\s+|private\s+)?static\s+[\w\[\]]+\s+(\w+)\s*\(([^)]*)\)\s*(?:throws\s+\w+\s*)?\{/g,(m,n,p)=>'function '+n+'('+p.split(',').map(x=>x.trim().split(/\s+/).pop()).filter(Boolean).join(',')+'){');
+ c=c.replace(/function main\(args\)/,'function main()');
+ if(!/\b(double|float)\b/.test(c))c=c.replace(/(\([^()]*\)|[\w.\[\]]+)\s*\/\s*([\w.]+|\([^()]*\))/g,'Math.trunc($1/$2)');
+ c=c.replace(/\((?:int|long)\)\s*(\w+|\([^)]*\))/g,'Math.trunc($1)').replace(/\((?:double|float)\)\s*/g,'+');
+ c=c.replace(/for\s*\(\s*(?:int|long|double|String|char)\s+(\w+)\s*:\s*([^)]+)\)/g,'for(let $1 of $2)');
+ c=c.replace(/new\s+(?:int|long|double|boolean|char|String)\[([^\]]+)\]/g,'new Array($1).fill(0)').replace(/=\s*\{([^{}]*)\}\s*;/g,'=[$1];');
+ c=c.replace(/\b(?:final\s+)?(?:int|long|double|float|boolean|String|char|Scanner|StringBuilder)(?:\[\])*\s+(\w+)/g,'let $1').replace(/\b(public|private|static|final)\s+/g,'');
+ c=c.replace(/\.length\(\)/g,'.length').replace(/(\b(?:while|for)\s*\((?:[^()]|\([^()]*\))*\)\s*)\{/g,'$1{if(++__c>3e6)throw "TLE";');
+ return c}
+function run(code,input){let o='';
+ const System={in:0,out:{println:x=>{o+=(x===undefined?'':x)+'\n'},print:x=>{o+=x},printf:(f,...a)=>{o+=fmt(f,a)}}};
+ const Integer={parseInt:x=>parseInt(x),MAX_VALUE:2147483647,MIN_VALUE:-2147483648},Double={parseDouble:x=>parseFloat(x)},Long=Integer;
+ const Arrays={sort:a=>a.sort((x,y)=>x-y),toString:a=>'['+a.join(', ')+']'};
+ try{new Function('Scanner','System','Integer','Double','Long','Arrays','let __c=0;'+j2js(code)+';main();')(Scanner,System,Integer,Double,Long,Arrays);return{o}}catch(e){return{o,e:String(e)}}}
+const same=(a,b)=>{const x=a.trim().split(/\s+/),y=b.trim().split(/\s+/);return x.length==y.length&&x.every((v,i)=>v==y[i]||(!isNaN(v)&&!isNaN(y[i])&&Math.abs(v-y[i])<1e-6))};
+function grade(code,p){const d=p.tests.map(([i,o])=>{const r=run(code,i.replace(/\|/g,'\n'));return{ok:!r.e&&same(r.o,o.replace(/\|/g,' ')),got:r.e||r.o.trim(),exp:o,i}});
+ return{pass:d.filter(x=>x.ok).length,tot:d.length,pts:d.filter(x=>x.ok).length*2,d}}
+/* ---------- Giao diện ---------- */
+function nav(){const h=location.hash.slice(1)||'home';$('nav').innerHTML=`<a href="#home" class="${h=='home'?'on':''}">Giới thiệu</a>`+CH.map((c,i)=>`<a href="#c${i}" class="${h=='c'+i?'on':''}">Chương ${i+1}</a>`).join('')+`<a href="#th" class="${h=='th'?'on':''}">Thực hành</a>`}
+function home(){return`<div class="hero"><h1>Học Java từ dòng lệnh đầu tiên đến lập trình hướng đối tượng</h1><p>JavaLab hỗ trợ giảng dạy học phần Lập trình Java: bài giảng từng chương, bài tập bốn mức độ có lời giải, và phòng thực hành chấm điểm tự động.</p><a class="btn" href="#c0" style="text-decoration:none">Bắt đầu Chương 1</a> <a class="btn" href="#th" style="text-decoration:none;background:#fff">Vào phòng thực hành</a></div>
+<h2>Các chương học phần</h2><div class="grid">${CH.map((c,i)=>`<a class="card" href="#c${i}"><b>Chương ${i+1}</b><br>${c.n}<div class="mut">Lý thuyết và 4 bài tập</div></a>`).join('')}</div>
+<h2>Cách học</h2><div class="grid"><div class="card"><b>Lý thuyết</b><p class="mut">Đọc bài giảng và ví dụ ở từng chương.</p></div><div class="card"><b>Bài tập 4 mức</b><p class="mut">Dễ, Trung bình, Khá, Khó, kèm lời giải gợi ý.</p></div><div class="card"><b>Thực hành</b><p class="mut">Kiểm tra hoặc Thi với 5 bộ test, mỗi bộ đúng được 2 điểm.</p></div></div>`}
+function chap(i){const c=CH[i];return`<h2>Chương ${i+1}: ${c.n}</h2><div class="card">${c.th}</div><h2>Bài tập (từ dễ đến khó)</h2>`+c.ex.map((e,k)=>`<details><summary><span class="tag ${e.l}">${e.l}</span> Bài ${k+1}. ${e.t}</summary><h3>Lời giải</h3><pre>${esc(e.s)}</pre></details>`).join('')+`<p><a class="btn" href="#th" style="text-decoration:none">Luyện tập trong phòng thực hành</a></p>`}
+function th(){if(!U)return`<h2>Phòng thực hành</h2><div class="grid"><div class="card"><h3>Sinh viên</h3>Họ tên<input id="n"><label>Mã SV</label><input id="m"><button onclick="login('sv')">Vào làm bài</button></div><div class="card"><h3>Giáo viên</h3>Mật khẩu<input id="pw" type="password" placeholder="gv123 (mặc định)"><button onclick="login('gv')">Đăng nhập</button></div></div>`;
+ return`<div class="row" style="align-items:center"><h2>Xin chào, ${esc(U.name)} <span class="tag Khá">${U.role=='gv'?'Giáo viên':'Sinh viên'}</span></h2><div style="text-align:right"><button class="s" onclick="U=null;st={step:0};render()">Đăng xuất</button></div></div>`+(U.role=='gv'?gv():sv_())}
+function login(r){if(r=='gv'){if($('pw').value!='gv123')return alert('Sai mật khẩu');U={role:'gv',name:'Giáo viên'}}else{const n=$('n').value.trim(),m=$('m').value.trim();if(!n||!m)return alert('Nhập họ tên và mã sinh viên');U={role:'sv',name:n,id:m}}render()}
+function gv(){const T=[['tao','Tạo bài tập'],['de','Soạn đề'],['ch','Chấm trực tiếp'],['dg','Bảng điểm']];
+ let h=`<div class="tabs">${T.map(t=>`<button class="${tab==t[0]?'':'s'}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>`;
+ if(tab=='tao')h+=`<div class="card"><h3>Bài tập mới</h3><div class="row"><div>Tên bài<input id="ft"></div><div>Mức độ<select id="fl"><option>Dễ<option>TB<option>Khó</select></div></div>Đề bài<textarea id="fd" style="min-height:70px;font-family:inherit"></textarea>Bộ test: mỗi dòng một test theo dạng <code>đầu vào =&gt; đầu ra</code> (xuống dòng trong dữ liệu dùng <code>|</code>). Mỗi test đúng được 2 điểm.<textarea id="fx" placeholder="3 4 => 7&#10;1 1 => 2"></textarea><button onclick="addEx()">Lưu bài tập</button></div><h3>Danh sách (${EX.length})</h3>`+EX.map(e=>`<div class="card" style="margin:8px 0"><span class="tag ${e.l}">${e.l}</span> <b>${esc(e.t)}</b> <span class="mut">${e.tests.length} test</span> <button class="s" style="float:right" onclick="delEx(${e.id})">Xóa</button><div class="mut">${esc(e.d)}</div></div>`).join('');
+ if(tab=='de'){const L=(k,t)=>EX.map(e=>`<label style="display:block"><input type="checkbox" style="width:auto" ${DE[k].includes(e.id)?'checked':''} onchange="tg('${k}',${e.id})"> <span class="tag ${e.l}">${e.l}</span> ${esc(e.t)}</label>`).join('');
+  h+=`<div class="grid"><div class="card"><h3>Đề Kiểm tra</h3><p class="mut">Sinh viên chọn 1 bài.</p>${L('k')}</div><div class="card"><h3>Đề Thi</h3><p class="mut">Sinh viên chọn 2 đến 3 bài.</p>${L('t')}</div></div>`}
+ if(tab=='ch')h+=`<div class="card">Chọn bài<select id="cp">${EX.map(e=>`<option value="${e.id}">${esc(e.t)}</option>`).join('')}</select>Mã Java<textarea id="cc"></textarea><button onclick="chamTT()">Chấm ngay</button><div id="cr"></div></div>`;
+ if(tab=='dg')h+=RS.length?`<table><tr><th>Thời gian<th>Họ tên<th>Mã SV<th>Phần<th>Điểm<th>Chi tiết</tr>`+RS.slice().reverse().map(r=>`<tr><td>${r.time}<td>${esc(r.name)}<td>${esc(r.id)}<td>${r.mode}<td><b>${r.score}</b><td>${r.det}</tr>`).join('')+`</table><p><button class="s" onclick="if(confirm('Xóa toàn bộ điểm?')){RS=[];sv();render()}">Xóa bảng điểm</button></p>`:`<p class="mut">Chưa có bài nộp. Sinh viên nộp bài sẽ xuất hiện tại đây.</p>`;
+ return h}
+function addEx(){const t=$('ft').value.trim(),ts=$('fx').value.split('\n').filter(x=>x.includes('=>')).map(x=>x.split('=>').map(s=>s.trim()));if(!t||!ts.length)return alert('Cần tên bài và ít nhất 1 test hợp lệ');
+ EX.push({id:Date.now(),l:$('fl').value,t,d:$('fd').value,tests:ts});sv();render()}
+function delEx(id){EX=EX.filter(e=>e.id!=id);DE.k=DE.k.filter(x=>x!=id);DE.t=DE.t.filter(x=>x!=id);sv();render()}
+function tg(k,id){DE[k]=DE[k].includes(id)?DE[k].filter(x=>x!=id):[...DE[k],id];sv()}
+const rep=g=>`<p>Đúng <b>${g.pass}/${g.tot}</b> test, được <span class="score">${g.pts}</span>/${g.tot*2} điểm</p><table><tr><th>#<th>Kết quả<th>Đầu vào<th>Mong đợi<th>Nhận được</tr>${g.d.map((x,i)=>`<tr><td>${i+1}<td class="${x.ok?'ok':'bad'}">${x.ok?'Đúng':'Sai'}<td>${esc(x.i)}<td>${esc(x.exp)}<td>${esc(x.got)}</tr>`).join('')}</table>`;
+function chamTT(){const p=EX.find(e=>e.id==$('cp').value);$('cr').innerHTML=rep(grade($('cc').value,p))}
+function sv_(){const ks=DE.k.map(i=>EX.find(e=>e.id==i)).filter(Boolean),ts=DE.t.map(i=>EX.find(e=>e.id==i)).filter(Boolean);
+ if(st.step==0)return`<div class="card"><h3>Chọn phần làm bài</h3>Họ tên: <b>${esc(U.name)}</b> &nbsp; Mã SV: <b>${esc(U.id)}</b><br><br><select id="md"><option value="Kiểm tra">Kiểm tra (chọn 1 bài)<option value="Thi">Thi (chọn 2 đến 3 bài)</select><button onclick="st={step:1,mode:$('md').value};render()">Tiếp tục</button></div>`;
+ const K=st.mode=='Kiểm tra',L=K?ks:ts;
+ if(st.step==1)return`<div class="card"><h3>Phần ${st.mode}</h3>${L.length?L.map(e=>`<label style="display:block;margin:8px 0"><input type="${K?'radio':'checkbox'}" name="pk" value="${e.id}" style="width:auto"> <span class="tag ${e.l}">${e.l}</span> <b>${esc(e.t)}</b><div class="mut">${esc(e.d)}</div></label>`).join('')+`<button onclick="pick()">Bắt đầu làm bài</button>`:'<p class="mut">Giáo viên chưa soạn đề cho phần này.</p>'}<button class="s" onclick="st={step:0};render()">Quay lại</button></div>`;
+ if(st.step==2)return st.sel.map(e=>`<div class="card" style="margin:10px 0"><span class="tag ${e.l}">${e.l}</span> <b>${esc(e.t)}</b><p>${esc(e.d)}</p><textarea id="code${e.id}" placeholder="public class Main {&#10;  public static void main(String[] args) {&#10;    ...&#10;  }&#10;}"></textarea></div>`).join('')+`<button onclick="nop()">Nộp bài</button>`;
+ return`<div class="card"><h3>Kết quả ${st.mode}</h3><div class="score">${st.total} / 10</div>${st.rep}<button onclick="st={step:0};render()">Làm phần khác</button></div>`}
+function pick(){const v=[...document.querySelectorAll('[name=pk]:checked')].map(x=>+x.value),K=st.mode=='Kiểm tra';
+ if(K&&v.length!=1)return alert('Chọn đúng 1 bài');if(!K&&(v.length<2||v.length>3))return alert('Chọn từ 2 đến 3 bài');st.sel=v.map(i=>EX.find(e=>e.id==i));st.step=2;render()}
+function nop(){let sum=0,r='',det=[];st.sel.forEach(e=>{const g=grade($('code'+e.id).value,e);sum+=g.pts*(10/(g.tot*2));det.push(e.t+': '+g.pts+'/'+g.tot*2);r+=`<h3>${esc(e.t)}</h3>`+rep(g)});
+ st.total=(sum/st.sel.length).toFixed(1).replace(/\.0$/,'');st.rep=r;st.step=3;
+ RS.push({time:new Date().toLocaleString('vi-VN'),name:U.name,id:U.id,mode:st.mode,score:st.total,det:det.join('; ')});sv();render()}
+function render(){nav();const h=location.hash.slice(1)||'home';$('app').innerHTML=h=='home'?home():h=='th'?th():/^c\d$/.test(h)&&CH[h[1]]?chap(+h[1]):home()}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});render();
+</script></body></html>

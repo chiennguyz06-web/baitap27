@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập 25</title>
+<style>
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    width: 100%;
+    overflow-x: hidden;          /* không bao giờ bị tràn ngang */
+    background: #eef1f5;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: #1b2430;
+  }
+
+  /* 2 cột bằng nhau, vừa đúng chiều rộng màn hình */
+  .page {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    padding: 20px;
+  }
+
+  .card {
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #d5dbe3;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  /* Khung hình: cùng kích thước cho cả 2 card, hình hiện đủ không bị cắt */
+  .card .khung {
+    width: 100%;
+    aspect-ratio: 4 / 3;         /* đổi 16 / 9 hoặc 3 / 4 nếu hình của bạn có tỉ lệ khác */
+    background: #f4f6f9;
+  }
+  .card .khung img,
+  .card .khung iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+    object-fit: contain;         /* thấy trọn hình, tự co theo khung */
+  }
+
+  /* Dòng thông tin bên dưới */
+  .info {
+    padding: 14px 20px;
+    border-top: 1px solid #d5dbe3;
+  }
+  .info h2 { margin: 0 0 4px; font-size: 1.15rem; }
+  .info p  { margin: 0; color: #5b6676; }
+
+  /* Màn hình nhỏ: xếp dọc */
+  @media (max-width: 800px) {
+    .page { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+
+    <section class="card">
+      <div class="khung">
+        <img src="image/anh11.jpg" alt="Bài tập 1 trắc nghiệm">
+      </div>
+      <div class="info">
+        <h2>Kết quả bài tập 1 trắc nghiệm</h2>
+        <p>bài tập 25</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="khung">
+        <img src="image/anh12.jpg" alt="Bài tập 2 trắc nghiệm">
+      </div>
+      <div class="info">
+        <h2>Kết quả bài tập 2 trắc nghiệm</h2>
+        <p>bài tập 25</p>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
